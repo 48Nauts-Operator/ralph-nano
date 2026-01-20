@@ -1,16 +1,18 @@
-# Ralph Ultra - Agent Guidelines
+# Ralph Nano - Agent Guidelines
 
 ## Project Overview
 
-Ralph Ultra is an autonomous AI agent system for executing PRD-based development workflows.
-It consists of bash scripts that orchestrate AI coding agents with health monitoring,
-cost optimization, and learning capabilities.
+Ralph Nano is the lightweight, zero-dependency implementation of the Ralph autonomous AI agent system.
+Built entirely in Bash, it runs anywhere Unix runs — servers, CI/CD, Raspberry Pi, air-gapped environments.
 
-**Repository:** https://github.com/48Nauts-Operator/ralph-ultra
+**Repository:** https://github.com/48Nauts-Operator/ralph-nano
+
+> **Note:** Ralph Nano is the "engine" — pure Bash, minimal dependencies.
+> For the premium TUI experience, see [Ralph Ultra](https://github.com/48Nauts-Operator/ralph-ultra).
 
 ## PRD Format (CRITICAL)
 
-When creating a PRD for Ralph Ultra, **you MUST use this exact format**:
+When creating a PRD for Ralph Nano, **you MUST use this exact format**:
 
 ```json
 {
@@ -88,6 +90,8 @@ scripts/
 ├── ralph-quota.sh     # Claude Pro quota management
 ├── ralph-hybrid.sh    # 80/20 local/API LLM routing
 ├── ralph-timing-db.sh # Persistent timing database (SQLite/JSON)
+├── ralph-tui.sh       # TUI launcher
+├── ralph-tui-*.sh     # TUI panel scripts
 ├── setup.sh           # Initial setup and configuration
 └── prompt.md          # Agent instructions template
 ```
@@ -250,17 +254,6 @@ jq -r '.field // "default"'
 # Returns: {"route": "local|api", "model": "...", "reason": "..."}
 ```
 
-### Unified Status Commands
-When implementing status commands that aggregate multiple sources:
-```bash
-# Source scripts in subshells to call their show_status functions
-(
-  source "$RALPH_SCRIPTS_DIR/ralph-quota.sh"
-  show_status 2>/dev/null || echo "  Status unavailable"
-)
-```
-**Note:** Each script should have its own `show_status()` function that can be sourced independently.
-
 ## Git Workflow
 
 - Commit messages: `feat:`, `fix:`, `docs:`, `refactor:`
@@ -283,7 +276,6 @@ git tag -a v1.X.0 -m "v1.X.0 - Feature Name
 
 Features:
 - Feature 1 description
-- Feature 2 description
 
 Fixes:
 - Fix 1 description
@@ -301,36 +293,5 @@ git push origin v1.X.0
 | `v1.X.0` | New features (minor) |
 | `v1.X.Y` | Bug fixes (patch) |
 | `v2.0.0` | Breaking changes (major) |
-
-### 5. Tag Message Format
-```
-vX.Y.Z - Short Feature Name
-
-Features:
-- Bullet point for each new feature
-
-Fixes:
-- Bullet point for each fix
-
-Breaking Changes: (if any)
-- Description of breaking change
-```
-
-### Example
-```bash
-git tag -a v1.6.0 -m "v1.6.0 - Multi-Session Support & Resource Checking
-
-Features:
-- Multiple Ralph sessions per project (ralph-<project-name>)
-- Multiple TUI sessions per project (tui-<project-name>)
-- Resource checker before starting new sessions
-- /resources command to check CPU, RAM, running sessions
-- TUI screenshot in README
-
-Fixes:
-- Features format now shows warning about lack of progress tracking
-"
-git push origin v1.6.0
-```
 
 **NEVER skip tagging when updating the version badge in README.**
