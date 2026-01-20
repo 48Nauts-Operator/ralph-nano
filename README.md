@@ -92,12 +92,23 @@ Ralph Nano implements the [Ralph Wiggum technique](https://ghuntley.com/ralph/) 
 
 ### Prerequisites
 
-| Tool | Install | Purpose |
-|------|---------|---------|
-| `bash` | (included) | Script runtime |
-| `tmux` | `brew install tmux` | Session management |
-| `jq` | `brew install jq` | JSON processing |
-| `claude` | `npm i -g @anthropic-ai/claude-code` | AI CLI (recommended) |
+| Tool | macOS | Linux (Debian/Ubuntu) | Linux (RHEL/Fedora) | Purpose |
+|------|-------|----------------------|---------------------|---------|
+| `bash` | ✅ included | ✅ included | ✅ included | Script runtime |
+| `tmux` | `brew install tmux` | `sudo apt install tmux` | `sudo dnf install tmux` | Session management |
+| `jq` | `brew install jq` | `sudo apt install jq` | `sudo dnf install jq` | JSON processing |
+| `git` | `brew install git` | `sudo apt install git` | `sudo dnf install git` | Version control |
+
+**AI CLI (one required):**
+
+```bash
+# Option 1: Claude CLI (recommended)
+npm install -g @anthropic-ai/claude-code
+
+# Option 2: OpenCode
+npm install -g opencode
+# or download from https://opencode.ai
+```
 
 ### Setup
 
